@@ -1,12 +1,13 @@
 const express = require('express');
-const app = express();
-const port = process.env.PORT || 3001;
-const router = express.Router();
 const path = require('path');
 const sharp = require('sharp');
 const uuidv4 = require('uuid/v4');
-
+const fs = require('fs');
 const multer = require('multer');
+
+const app = express();
+const port = process.env.PORT || 3001;
+const router = express.Router();
 
 const upload = multer({
   limits: {
@@ -15,7 +16,8 @@ const upload = multer({
 });
 
 router.post('/', upload.single('image'), async function (req, res) {
-  console.log('uploading');
+  console.log('uploading'); 
+
   const imagePath = path.join(__dirname, '/images');
   const fileUpload = new Resize(imagePath);
   if (!req.file) {
@@ -32,6 +34,7 @@ router.get('/', async function(req, res) {
 app.use('/post', router);
 
 app.listen(port, function () {
+  !fs.existsSync('./images') && fs.mkdirSync('./images');
     console.log('Server is running on PORT',port);
   });
 
