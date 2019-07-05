@@ -1,13 +1,13 @@
 {
   "files": {
-    "main.js": "https://evgenii357.github.io/GALLERY/static/js/main.8b6be8c7.chunk.js",
-    "main.js.map": "https://evgenii357.github.io/GALLERY/static/js/main.8b6be8c7.chunk.js.map",
-    "runtime~main.js": "https://evgenii357.github.io/GALLERY/static/js/runtime~main.548e11c7.js",
-    "runtime~main.js.map": "https://evgenii357.github.io/GALLERY/static/js/runtime~main.548e11c7.js.map",
-    "static/js/2.cdc6f7b0.chunk.js": "https://evgenii357.github.io/GALLERY/static/js/2.cdc6f7b0.chunk.js",
-    "static/js/2.cdc6f7b0.chunk.js.map": "https://evgenii357.github.io/GALLERY/static/js/2.cdc6f7b0.chunk.js.map",
-    "index.html": "https://evgenii357.github.io/GALLERY/index.html",
-    "precache-manifest.1482281bd1f2dbf7eda5b0341b89ed07.js": "https://evgenii357.github.io/GALLERY/precache-manifest.1482281bd1f2dbf7eda5b0341b89ed07.js",
-    "service-worker.js": "https://evgenii357.github.io/GALLERY/service-worker.js"
+    "main.js": "/GALLERY/static/js/main.8b6be8c7.chunk.js",
+    "main.js.map": "/GALLERY/static/js/main.8b6be8c7.chunk.js.map",
+    "runtime~main.js": "/GALLERY/static/js/runtime~main.9b7848c8.js",
+    "runtime~main.js.map": "/GALLERY/static/js/runtime~main.9b7848c8.js.map",
+    "static/js/2.cdc6f7b0.chunk.js": "/GALLERY/static/js/2.cdc6f7b0.chunk.js",
+    "static/js/2.cdc6f7b0.chunk.js.map": "/GALLERY/static/js/2.cdc6f7b0.chunk.js.map",
+    "index.html": "/GALLERY/index.html",
+    "precache-manifest.8f9a1c005cdac9de8b68cba37a4e7d61.js": "/GALLERY/precache-manifest.8f9a1c005cdac9de8b68cba37a4e7d61.js",
+    "service-worker.js": "/GALLERY/service-worker.js"
   }
 }
