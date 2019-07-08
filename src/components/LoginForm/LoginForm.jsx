@@ -15,6 +15,7 @@ import Container from '@material-ui/core/Container';
 
 import appStore from '../../store/store';
 import { connect } from 'react-redux';
+import { logIn, logOut } from '../../store/auth/actions';
 
 const useStyles = makeStyles(theme => ({
   '@global': {
@@ -37,8 +38,13 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const LoginForm = props => {
+// const checkLogin = (login) => {
+//   if (appStore)
+// }
+
+const LoginForm = ({ onSubmitClick }) => {
   const classes = useStyles();
+  console.log('login', onSubmitClick);
 
   return (
     <Container component="main" maxWidth="xs">
@@ -51,6 +57,7 @@ const LoginForm = props => {
           className={classes.form}
           onSubmit={e => {
             e.preventDefault();
+            onSubmitClick(e.target.value);
             console.log('submit');
           }}
           noValidate
@@ -93,12 +100,18 @@ const LoginForm = props => {
   );
 };
 
-const mapStateToProps = state => {};
+// const mapStateToProps = state => {};
 
-const mapDispatchToProps = dispatch => {};
+const mapDispatchToProps = dispatch => {
+  return {
+    onSubmitClick: login => {
+      dispatch(logIn(login));
+    }
+  };
+};
 
 const WrappedLoginForm = connect(
-  mapStateToProps,
+  null,
   mapDispatchToProps
 )(LoginForm);
 

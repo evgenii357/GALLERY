@@ -7,16 +7,12 @@ import DialogContent from '@material-ui/core/DialogContent';
 import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 
-import LoginForm from './components/LoginForm/LoginForm';
+import WrappedLoginForm from './components/LoginForm/LoginForm';
 import Account from './components/Account';
 import { connect } from 'react-redux';
 
-import { logIn, logOut } from './store/auth/actions';
-
-const App = props => {
-  const isAuthed = props.isAuthed;
-
-  return isAuthed === true ? <div>Logged</div> : <LoginForm />;
+const App = ({ isAuthed, login }) => {
+  return isAuthed === true ? <Account /> : <WrappedLoginForm />;
 };
 
 const mapStateToProps = state => {
