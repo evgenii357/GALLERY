@@ -1,13 +1,12 @@
-import { LOG_IN, LOG_OUT } from './actions';
+import { LOG_IN, LOG_OUT, ADD_USER } from './actions';
 
 const initialState = (() => {
-  const users = JSON.parse(localStorage.getItem('users'));
-  const isAuthed = localStorage.getItem('isAuthed') === 'true' || false;
-  const currentUser = localStorage.getItem('currentUser');
+  const users = JSON.parse(localStorage.getItem('users')) || [];
+  const currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+  console.log('Current user from localStorage ', currentUser);
 
   return {
     users,
-    isAuthed,
     currentUser
   };
 })();
@@ -15,15 +14,26 @@ const initialState = (() => {
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
     case LOG_IN:
+      console.log('log in');
       return {
         ...state,
-        isAuthed: true,
-        currentUser: action.login
+        currentUser: action.currentUser
       };
 
     case LOG_OUT:
+      console.log('log out');
       return {
-        isAuthed: false
+        ...state,
+        currentUser: null
+      };
+
+    case ADD_USER:
+      const users = state.users;
+      users.push({ ...action.currentUser, galleries: [] });
+      console.log('add user');
+      return {
+        ...state,
+        users
       };
 
     default:

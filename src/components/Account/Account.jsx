@@ -7,10 +7,10 @@ import { toggleDialog } from '../../store/Dialog/actions';
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
 import CameraIcon from '@material-ui/icons/PhotoCamera';
-import Card from '@material-ui/core/Card';
-import CardActions from '@material-ui/core/CardActions';
-import CardContent from '@material-ui/core/CardContent';
-import CardMedia from '@material-ui/core/CardMedia';
+// import Card from '@material-ui/core/Card';
+// import CardActions from '@material-ui/core/CardActions';
+// import CardContent from '@material-ui/core/CardContent';
+// import CardMedia from '@material-ui/core/CardMedia';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import Grid from '@material-ui/core/Grid';
 import Toolbar from '@material-ui/core/Toolbar';
@@ -28,44 +28,40 @@ import { connect } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
   icon: {
-    marginRight: theme.spacing(2),
+    marginRight: theme.spacing(2)
   },
   heroContent: {
     backgroundColor: theme.palette.background.paper,
-    padding: theme.spacing(8, 0, 6),
+    padding: theme.spacing(8, 0, 6)
   },
   heroButtons: {
-    marginTop: theme.spacing(4),
+    marginTop: theme.spacing(4)
   },
   cardGrid: {
     paddingTop: theme.spacing(8),
-    paddingBottom: theme.spacing(8),
+    paddingBottom: theme.spacing(8)
   },
   card: {
     height: '100%',
     display: 'flex',
-    flexDirection: 'column',
+    flexDirection: 'column'
   },
   cardMedia: {
-    paddingTop: '56.25%', // 16:9
+    paddingTop: '56.25%' // 16:9
   },
   cardContent: {
-    flexGrow: 1,
+    flexGrow: 1
   },
   footer: {
     backgroundColor: theme.palette.background.paper,
-    padding: theme.spacing(6),
-  },
+    padding: theme.spacing(6)
+  }
 }));
 
-const Account = ({ currentUser, isDialogOpen, logOut }) => {
+const Account = ({ currentUser, toggleDialog, logOut }) => {
   const classes = useStyles();
 
   return (
-
-
-
-
     <React.Fragment>
       <CssBaseline />
       <AppBar position="relative">
@@ -79,18 +75,28 @@ const Account = ({ currentUser, isDialogOpen, logOut }) => {
       <main>
         <div className={classes.heroContent}>
           <Container maxWidth="sm">
-            <Typography component="h1" variant="h2" align="center" color="textPrimary" gutterBottom>
+            <Typography
+              component="h1"
+              variant="h2"
+              align="center"
+              color="textPrimary"
+              gutterBottom
+            >
               Фотогалерея пользователя {currentUser.login}
             </Typography>
             <div className={classes.heroButtons}>
               <Grid container spacing={3} justify="center">
                 <Grid item>
-                  <Button variant="contained" color="primary" onClick={toggleDialog} >
+                  <Button
+                    variant="contained"
+                    color="primary"
+                    onClick={toggleDialog}
+                  >
                     Создать новую галерею
                   </Button>
                 </Grid>
                 <Grid item>
-                  <Button variant="outlined" color="primary" onClick={logOut} >
+                  <Button variant="outlined" color="primary" onClick={logOut}>
                     Выйти из аккаунта
                   </Button>
                 </Grid>
@@ -99,39 +105,30 @@ const Account = ({ currentUser, isDialogOpen, logOut }) => {
           </Container>
         </div>
 
-        { currentUser.galleries.length === 0 ? "НЕТ НИ ОДНОЙ ГАЛЕРЕИ" : <WrappedGalleriesList /> }
-
+        {currentUser.galleries.length === 0 ? (
+          'НЕТ НИ ОДНОЙ ГАЛЕРЕИ'
+        ) : (
+          <WrappedGalleriesList />
+        )}
       </main>
 
       <WrappedDialogNewGallery />
-
-
-
-
-
-
-
     </React.Fragment>
-
-
-
-
-
   );
-}
+};
 
 const mapStateToProps = state => ({
-    currentUser: state.auth.currentUser
+  currentUser: state.auth.currentUser
 });
 
 const mapDispatchToProps = {
-    logOut,
-    toggleDialog
+  logOut,
+  toggleDialog
 };
-  
-  const WrappedAccount = connect(
-    mapStateToProps,
-    mapDispatchToProps
-  )(Account);
+
+const WrappedAccount = connect(
+  mapStateToProps,
+  mapDispatchToProps
+)(Account);
 
 export default WrappedAccount;

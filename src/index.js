@@ -1,14 +1,14 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
-import App from './App';
+import WrappedApp from './App';
 
-import { createStore } from 'redux';
+// import { createStore } from 'redux';
 import { Provider } from 'react-redux';
 import { appStore } from './store/store';
 
 ReactDOM.render(
   <Provider store={appStore}>
-    <App />
+    <WrappedApp />
   </Provider>,
   document.getElementById('root')
 );
