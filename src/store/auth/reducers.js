@@ -1,9 +1,16 @@
 import { LOG_IN, LOG_OUT } from './actions';
 
-const initialState = {
-  isAuthed: false,
-  login: ''
-};
+const initialState = (() => {
+  const users = JSON.parse(localStorage.getItem('users'));
+  const isAuthed = localStorage.getItem('isAuthed') === 'true' || false;
+  const currentUser = localStorage.getItem('currentUser');
+
+  return {
+    users,
+    isAuthed,
+    currentUser
+  };
+})();
 
 const authReducer = (state = initialState, action) => {
   switch (action.type) {
@@ -11,14 +18,12 @@ const authReducer = (state = initialState, action) => {
       return {
         ...state,
         isAuthed: true,
-        login: action.login
+        currentUser: action.login
       };
 
     case LOG_OUT:
       return {
-        ...state,
-        isAuthed: false,
-        login: ''
+        isAuthed: false
       };
 
     default:

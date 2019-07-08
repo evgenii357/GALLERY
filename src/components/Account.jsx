@@ -1,6 +1,5 @@
 import React, { useState, useContext } from 'react';
-import MainContext from './MainContext';
-import GalleriesList from './GalleriesList';
+import GalleriesList from './GalleriesList/GalleriesList';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -54,8 +53,7 @@ const useStyles = makeStyles(theme => ({
 export default function Account() {
   const classes = useStyles();
 
-  const [isGalleryEmpty, setIsGalleryEmpty] = useState(true);
-  const context = useContext(MainContext);
+
 
 
 
@@ -74,17 +72,17 @@ export default function Account() {
         <div className={classes.heroContent}>
           <Container maxWidth="sm">
             <Typography component="h1" variant="h2" align="center" color="textPrimary" gutterBottom>
-              Фотогалерея пользователя {context.userEmail}
+              Фотогалерея пользователя {}
             </Typography>
             <div className={classes.heroButtons}>
               <Grid container spacing={3} justify="center">
                 <Grid item>
-                  <Button variant="contained" color="primary" onClick={context.toggleDialogOpen}>
+                  <Button variant="contained" color="primary" >
                     Создать новую галерею
                   </Button>
                 </Grid>
                 <Grid item>
-                  <Button variant="outlined" color="primary" onClick={context.toggleAuth}>
+                  <Button variant="outlined" color="primary" >
                     Выйти из аккаунта
                   </Button>
                 </Grid>
@@ -94,7 +92,7 @@ export default function Account() {
         </div>
 
 
-        { isGalleryEmpty ? 'НЕТ НИ ОДНОЙ ГАЛЕРЕИ' : <GalleriesList classes={classes} /> }
+       
 
 
 
