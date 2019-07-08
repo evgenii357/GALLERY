@@ -32,6 +32,17 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog }) => {
   const [description, setDescription] = useState('');
   const [descriptionFirstType, setDescriptionFirstType] = useState(false);
 
+  const sendImgToServer = () => {
+    debugger;
+    fetch('http://localhost:3001/post', {
+      method: 'POST',
+      headers: { 'Content-Type': 'multipart/form-data' },
+      body: { image: document.getElementById('idInputFile').files[0] }
+    }).then(response => {
+      console.log(response);
+    });
+  };
+
   return (
     <Dialog
       open={isDialogOpen}
@@ -78,14 +89,14 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog }) => {
 
         <Button variant="contained" component="label" fullWidth>
           Загрузить обложку
-          <input type="file" style={{ display: 'none' }} />
+          <input id="idInputFile" type="file" style={{ display: 'none' }} />
         </Button>
       </DialogContent>
       <DialogActions>
         <Button onClick={toggleDialog} color="primary">
           Отменить
         </Button>
-        <Button onClick={toggleDialog} color="primary">
+        <Button onClick={sendImgToServer} color="primary">
           Создать
         </Button>
       </DialogActions>

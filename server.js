@@ -4,10 +4,13 @@ const sharp = require('sharp');
 const uuidv4 = require('uuid/v4');
 const fs = require('fs');
 const multer = require('multer');
+const cors = require('cors');
 
 const app = express();
 const port = process.env.PORT || 3001;
 const router = express.Router();
+
+app.use(cors());
 
 const upload = multer({
   limits: {
@@ -24,6 +27,10 @@ router.post('/', upload.single('image'), async function (req, res) {
     res.status(401).json({error: 'Please provide an image'});
   }
   const filename = await fileUpload.save(req.file.buffer);
+
+  res.setHeader('Access-Control-Allow-Origin', '*');
+res.setHeader('Access-Control-Allow-Headers', 'origin, content-type, accept');
+
   return res.status(200).json({ name: filename });
 });
 
