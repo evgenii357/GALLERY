@@ -13,48 +13,54 @@ import MainContext from './MainContext';
 import SignIn from './SignIn';
 import Account from './Account';
 
+import { appStore } from './store/store';
+
 const useStyles = makeStyles(theme => ({
-	paper: {
-	  position: 'absolute',
-	  width: 400,
-	  backgroundColor: theme.palette.background.paper,
-	  boxShadow: theme.shadows[5],
-	  padding: theme.spacing(4),
-	  outline: 'none',
-	},
-  }));
+  paper: {
+    position: 'absolute',
+    width: 400,
+    backgroundColor: theme.palette.background.paper,
+    boxShadow: theme.shadows[5],
+    padding: theme.spacing(4),
+    outline: 'none'
+  }
+}));
 
 export default function App() {
-	const [isAuth, setIsAuth] = useState(false);
-	const [userEmail, setUserEmail] = useState(null);
-	const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [isAuth, setIsAuth] = useState(false);
+  const [userEmail, setUserEmail] = useState(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
-	const toggleAuth = () => {
-		setIsAuth(!isAuth);
-	}
+  const toggleAuth = () => {
+    setIsAuth(!isAuth);
+  };
 
-	const toggleUserEmail = (userEmail) => {
-		setUserEmail(userEmail);
-	}
+  const toggleUserEmail = userEmail => {
+    setUserEmail(userEmail);
+  };
 
-	const toggleDialogOpen = () => {
-		setIsDialogOpen(!isDialogOpen);
-	}
+  const toggleDialogOpen = () => {
+    setIsDialogOpen(!isDialogOpen);
+  };
 
-	const handleClose = () => {
-		
-	}
+  const handleClose = () => {};
 
+  appStore.dispatch({ type: 'LOG_IN', login: 'Nick' });
+  appStore.dispatch({ type: 'LOG_OUT' });
 
+  const classes = useStyles();
 
+  return (
+    <MainContext.Provider
+      value={{ toggleAuth, userEmail, toggleUserEmail, toggleDialogOpen }}
+    >
+      {isAuth ? <Account /> : <SignIn />}
 
-	const classes = useStyles();
-	
-    return (
-		<MainContext.Provider value={{ toggleAuth, userEmail, toggleUserEmail, toggleDialogOpen }}>
-			{isAuth ? <Account /> : <SignIn />}
-
-			  <Dialog open={isDialogOpen} onClose={handleClose} aria-labelledby="form-dialog-title">
+      <Dialog
+        open={isDialogOpen}
+        onClose={handleClose}
+        aria-labelledby="form-dialog-title"
+      >
         <DialogTitle id="form-dialog-title">Новая галерея</DialogTitle>
         <DialogContent>
           <DialogContentText>
@@ -69,29 +75,20 @@ export default function App() {
             fullWidth
           />
 
-<TextField
-margin="dense"
-label="Описание галереи"
-id="description"
-  multiline={true}
-  rows={5}
-  rowsMax={50}
-  fullWidth
-/>
+          <TextField
+            margin="dense"
+            label="Описание галереи"
+            id="description"
+            multiline={true}
+            rows={5}
+            rowsMax={50}
+            fullWidth
+          />
 
-<Button
-
-  variant="contained"
-  component="label"
-  fullWidth
->
-  Upload File
-  <input
-    type="file"
-    style={{ display: "none" }}
-  />
-</Button>
-
+          <Button variant="contained" component="label" fullWidth>
+            Upload File
+            <input type="file" style={{ display: 'none' }} />
+          </Button>
         </DialogContent>
         <DialogActions>
           <Button onClick={handleClose} color="primary">
@@ -102,66 +99,23 @@ id="description"
           </Button>
         </DialogActions>
       </Dialog>
-
-
-
-		</MainContext.Provider>
-    );
+    </MainContext.Provider>
+  );
 }
 
+// componentDidMount() {
+// 	fetch('/users')
+//   	.then(res => res.json())
+//   	.then(users => this.setState({ users }));
+// }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  	// componentDidMount() {
-    // 	fetch('/users')
-    //   	.then(res => res.json())
-    //   	.then(users => this.setState({ users }));
-  	// }
-
-  	// render() {
-    // 	return (
-	// 		<div className="App">
-    // 			<h1>Users</h1>
-    //     		{this.state.users.map(user =>
-    //       			<div key={user.id}>{user.username}</div>
-    //     		)}
-    //   		</div>
-    // 	);
-  	// }
-
-
-
+// render() {
+// 	return (
+// 		<div className="App">
+// 			<h1>Users</h1>
+//     		{this.state.users.map(user =>
+//       			<div key={user.id}>{user.username}</div>
+//     		)}
+//   		</div>
+// 	);
+// }

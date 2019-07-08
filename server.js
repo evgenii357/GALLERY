@@ -31,6 +31,9 @@ router.get('/', async function(req, res) {
   await res.json({hello: true});
 });
 
+const imgDir = path.join(__dirname);
+app.use(express.static(imgDir));
+
 app.use('/post', router);
 
 app.listen(port, function () {
