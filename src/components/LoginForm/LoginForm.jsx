@@ -16,6 +16,7 @@ import Container from '@material-ui/core/Container';
 import appStore from '../../store/store';
 import { connect } from 'react-redux';
 import { logIn, logOut } from '../../store/auth/actions';
+import { bindActionCreators } from '../../../../../../AppData/Local/Microsoft/TypeScript/3.5/node_modules/redux';
 
 const useStyles = makeStyles(theme => ({
   '@global': {

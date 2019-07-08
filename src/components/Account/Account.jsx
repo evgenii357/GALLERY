@@ -1,5 +1,8 @@
 import React, { useState, useContext } from 'react';
-import GalleriesList from './GalleriesList/GalleriesList';
+import WrappedDialogNewGallery from '../DialogNewGallery/DialogNewGallery';
+import WrappedGalleriesList from '../GalleriesList/GalleriesList';
+import { logIn, logOut } from '../../store/auth/actions';
+import { toggleDialog } from '../../store/Dialog/actions';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -15,6 +18,13 @@ import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 import Link from '@material-ui/core/Link';
+import TextField from '@material-ui/core/TextField';
+import Dialog from '@material-ui/core/Dialog';
+import DialogActions from '@material-ui/core/DialogActions';
+import DialogContent from '@material-ui/core/DialogContent';
+import DialogContentText from '@material-ui/core/DialogContentText';
+import DialogTitle from '@material-ui/core/DialogTitle';
+import { connect } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
   icon: {
@@ -48,16 +58,14 @@ const useStyles = makeStyles(theme => ({
   },
 }));
 
-
-
-export default function Account() {
+const Account = ({ currentUser, isDialogOpen, logOut }) => {
   const classes = useStyles();
 
-
-
-
-
   return (
+
+
+
+
     <React.Fragment>
       <CssBaseline />
       <AppBar position="relative">
@@ -72,17 +80,17 @@ export default function Account() {
         <div className={classes.heroContent}>
           <Container maxWidth="sm">
             <Typography component="h1" variant="h2" align="center" color="textPrimary" gutterBottom>
-              Фотогалерея пользователя {}
+              Фотогалерея пользователя {currentUser.login}
             </Typography>
             <div className={classes.heroButtons}>
               <Grid container spacing={3} justify="center">
                 <Grid item>
-                  <Button variant="contained" color="primary" >
+                  <Button variant="contained" color="primary" onClick={toggleDialog} >
                     Создать новую галерею
                   </Button>
                 </Grid>
                 <Grid item>
-                  <Button variant="outlined" color="primary" >
+                  <Button variant="outlined" color="primary" onClick={logOut} >
                     Выйти из аккаунта
                   </Button>
                 </Grid>
@@ -91,15 +99,39 @@ export default function Account() {
           </Container>
         </div>
 
-
-       
-
-
-
-        
-
+        { currentUser.galleries.length === 0 ? "НЕТ НИ ОДНОЙ ГАЛЕРЕИ" : <WrappedGalleriesList /> }
 
       </main>
+
+      <WrappedDialogNewGallery />
+
+
+
+
+
+
+
     </React.Fragment>
+
+
+
+
+
   );
 }
+
+const mapStateToProps = state => ({
+    currentUser: state.auth.currentUser
+});
+
+const mapDispatchToProps = {
+    logOut,
+    toggleDialog
+};
+  
+  const WrappedAccount = connect(
+    mapStateToProps,
+    mapDispatchToProps
+  )(Account);
+
+export default WrappedAccount;

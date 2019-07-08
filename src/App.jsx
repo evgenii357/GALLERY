@@ -8,11 +8,11 @@ import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 
 import WrappedLoginForm from './components/LoginForm/LoginForm';
-import Account from './components/Account';
+import WrappedAccount from './components/Account/Account';
 import { connect } from 'react-redux';
 
 const App = ({ isAuthed, login }) => {
-  return isAuthed === true ? <Account /> : <WrappedLoginForm />;
+  return isAuthed === true ? <WrappedAccount /> : <WrappedLoginForm />;
 };
 
 const mapStateToProps = state => {
