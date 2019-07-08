@@ -1,21 +1,23 @@
 import React from 'react';
-import Avatar from '@material-ui/core/Avatar';
+// import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
 import TextField from '@material-ui/core/TextField';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Checkbox from '@material-ui/core/Checkbox';
-import Link from '@material-ui/core/Link';
-import Grid from '@material-ui/core/Grid';
-import Box from '@material-ui/core/Box';
-import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
+// import FormControlLabel from '@material-ui/core/FormControlLabel';
+// import Checkbox from '@material-ui/core/Checkbox';
+// import Link from '@material-ui/core/Link';
+// import Grid from '@material-ui/core/Grid';
+// import Box from '@material-ui/core/Box';
+// import LockOutlinedIcon from '@material-ui/icons/LockOutlined';
 import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
 
-import appStore from '../../store/store';
+import { appStore } from '../../store/store';
 import { connect } from 'react-redux';
-import { logIn, logOut } from '../../store/auth/actions';
+import { logIn, addUser } from '../../store/auth/actions';
+
+import { Formik } from 'formik';
 
 const useStyles = makeStyles(theme => ({
   '@global': {
@@ -38,13 +40,12 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-// const checkLogin = (login) => {
-//   if (appStore)
-// }
-
 const LoginForm = ({ onSubmitClick }) => {
   const classes = useStyles();
-  console.log('login', onSubmitClick);
+
+  let login = '';
+  let password = '';
+  const error = false;
 
   return (
     <Container component="main" maxWidth="xs">
@@ -57,21 +58,21 @@ const LoginForm = ({ onSubmitClick }) => {
           className={classes.form}
           onSubmit={e => {
             e.preventDefault();
-            onSubmitClick(e.target.value);
-            console.log('submit');
+            if (login.length > 0) onSubmitClick(login, password);
           }}
           noValidate
         >
           <TextField
+            error={error}
             variant="outlined"
             margin="normal"
             required
             fullWidth
             id="email"
             label="Логин"
-            name="email"
+            name="login"
             autoComplete="email"
-            autoFocus
+            onChange={e => (login = e.target.value)}
           />
           <TextField
             variant="outlined"
@@ -83,6 +84,7 @@ const LoginForm = ({ onSubmitClick }) => {
             type="password"
             id="password"
             autoComplete="current-password"
+            onChange={e => (password = e.target.value)}
           />
 
           <Button
@@ -100,12 +102,32 @@ const LoginForm = ({ onSubmitClick }) => {
   );
 };
 
-// const mapStateToProps = state => {};
-
 const mapDispatchToProps = dispatch => {
   return {
-    onSubmitClick: login => {
-      dispatch(logIn(login));
+    onSubmitClick: (login, password) => {
+      let currentUser = null;
+      const users = appStore.getState().auth.users;
+      currentUser = users.filter(user => user.login === login)[0];
+      if (currentUser) {
+        if (currentUser.password !== password) {
+          return false;
+        }
+      } else {
+        currentUser = {
+          login,
+          password
+        };
+
+        dispatch(addUser(currentUser));
+        localStorage.setItem(
+          'users',
+          JSON.stringify(appStore.getState().auth.users)
+        );
+      }
+      currentUser.galleries = currentUser.galleries || [];
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+      dispatch(logIn(currentUser));
     }
   };
 };
