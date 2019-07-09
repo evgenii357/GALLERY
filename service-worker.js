@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "./precache-manifest.d3d2bf50244ef4065369e8f8b92e2fcd.js"
+  "./precache-manifest.10d17e281481240dc5e3349951cdb790.js"
 );
 
 self.addEventListener('message', (event) => {
