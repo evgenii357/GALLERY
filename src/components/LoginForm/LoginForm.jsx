@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 // import Avatar from '@material-ui/core/Avatar';
 import Button from '@material-ui/core/Button';
 import CssBaseline from '@material-ui/core/CssBaseline';
@@ -43,10 +43,16 @@ const useStyles = makeStyles(theme => ({
 const LoginForm = ({ onSubmitClick }) => {
   const classes = useStyles();
 
-  let login = '';
-  let password = '';
-  const error = false;
+  // let login = '';
+  // let password = '';
 
+  const [authData, setAuthDate] = useState({
+    login: '',
+    password: '',
+    loginError: false,
+    passwordError: false
+  });
+  let { login, password, loginError, passwordError } = authData;
   return (
     <Container component="main" maxWidth="xs">
       <CssBaseline />
@@ -58,12 +64,25 @@ const LoginForm = ({ onSubmitClick }) => {
           className={classes.form}
           onSubmit={e => {
             e.preventDefault();
-            if (login.length > 0) onSubmitClick(login, password);
+
+            console.log(!login.length);
+            loginError = !login.length;
+            passwordError = !password.length;
+
+            if (!passwordError) {
+              const wrongPassword = onSubmitClick(login, password);
+              if (wrongPassword === false) {
+                passwordError = true;
+              }
+            }
+
+            setAuthDate({ login, password, loginError, passwordError });
+            console.log(authData);
           }}
           noValidate
         >
           <TextField
-            error={error}
+            error={loginError}
             variant="outlined"
             margin="normal"
             required
@@ -72,9 +91,13 @@ const LoginForm = ({ onSubmitClick }) => {
             label="Логин"
             name="login"
             autoComplete="email"
-            onChange={e => (login = e.target.value)}
+            onChange={e => {
+              login = e.target.value;
+              setAuthDate({ ...authData, login, loginError: false });
+            }}
           />
           <TextField
+            error={passwordError}
             variant="outlined"
             margin="normal"
             required
@@ -84,7 +107,10 @@ const LoginForm = ({ onSubmitClick }) => {
             type="password"
             id="password"
             autoComplete="current-password"
-            onChange={e => (password = e.target.value)}
+            onChange={e => {
+              password = e.target.value;
+              setAuthDate({ ...authData, password, passwordError: false });
+            }}
           />
 
           <Button
