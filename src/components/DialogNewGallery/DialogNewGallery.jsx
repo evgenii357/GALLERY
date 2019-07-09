@@ -33,13 +33,18 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog }) => {
   const [descriptionFirstType, setDescriptionFirstType] = useState(false);
 
   const sendImgToServer = () => {
-    debugger;
-    fetch('http://localhost:3001/post', {
+    var formData = new FormData();
+    formData.append('img', document.getElementById('idInputFile').files[0]);
+
+    const options = {
       method: 'POST',
-      headers: { 'Content-Type': 'multipart/form-data' },
-      body: { image: document.getElementById('idInputFile').files[0] }
-    }).then(response => {
-      console.log(response);
+      body: formData
+    };
+
+    fetch('http://localhost:3001/post', options).then(response => {
+      response.json().then(data => {
+        console.log(data);
+      });
     });
   };
 
