@@ -1,6 +1,7 @@
 export const LOG_IN = 'LOG_IN';
 export const LOG_OUT = 'LOG_OUT';
 export const ADD_USER = 'ADD_USER';
+export const ADD_NEW_GALLERY = 'ADD_NEW_GALLERY';
 
 export const logIn = currentUser => {
   return {
@@ -19,5 +20,12 @@ export const addUser = currentUser => {
   return {
     type: ADD_USER,
     currentUser
+  };
+};
+
+export const addNewGallery = newGallery => {
+  return {
+    type: ADD_NEW_GALLERY,
+    newGallery
   };
 };

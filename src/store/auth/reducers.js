@@ -1,4 +1,4 @@
-import { LOG_IN, LOG_OUT, ADD_USER } from './actions';
+import { LOG_IN, LOG_OUT, ADD_USER, ADD_NEW_GALLERY } from './actions';
 
 const initialState = (() => {
   const users = JSON.parse(localStorage.getItem('users')) || [];
@@ -12,6 +12,8 @@ const initialState = (() => {
 })();
 
 const authReducer = (state = initialState, action) => {
+  let users = [];
+
   switch (action.type) {
     case LOG_IN:
       console.log('log in');
@@ -28,11 +30,35 @@ const authReducer = (state = initialState, action) => {
       };
 
     case ADD_USER:
-      const users = state.users;
+      users = state.users;
       users.push({ ...action.currentUser, galleries: [] });
       console.log('add user');
       return {
         ...state,
+        users
+      };
+
+    case ADD_NEW_GALLERY:
+      const currentUser = state.currentUser;
+      currentUser.galleries.push({
+        title: action.newGallery.title,
+        description: action.newGallery.description,
+        imgMain: action.newGallery.imgMain,
+        imgs: []
+      });
+
+      users = state.users;
+      users = users.map(user => {
+        if (currentUser.login === user.login) {
+          return currentUser;
+        } else {
+          return user;
+        }
+      });
+
+      return {
+        ...state,
+        currentUser,
         users
       };
 
