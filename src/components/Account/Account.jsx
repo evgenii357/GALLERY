@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import React from 'react';
 import WrappedDialogNewGallery from '../DialogNewGallery/DialogNewGallery';
 import WrappedGalleriesList from '../GalleriesList/GalleriesList';
 import { logIn, logOut } from '../../store/auth/actions';
@@ -17,13 +17,13 @@ import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
-import Link from '@material-ui/core/Link';
-import TextField from '@material-ui/core/TextField';
-import Dialog from '@material-ui/core/Dialog';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogContent from '@material-ui/core/DialogContent';
-import DialogContentText from '@material-ui/core/DialogContentText';
-import DialogTitle from '@material-ui/core/DialogTitle';
+// import Link from '@material-ui/core/Link';
+// import TextField from '@material-ui/core/TextField';
+// import Dialog from '@material-ui/core/Dialog';
+// import DialogActions from '@material-ui/core/DialogActions';
+// import DialogContent from '@material-ui/core/DialogContent';
+// import DialogContentText from '@material-ui/core/DialogContentText';
+// import DialogTitle from '@material-ui/core/DialogTitle';
 import { connect } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
@@ -121,10 +121,13 @@ const mapStateToProps = state => ({
   currentUser: state.auth.currentUser
 });
 
-const mapDispatchToProps = {
-  logOut,
-  toggleDialog
-};
+const mapDispatchToProps = dispatch => ({
+  logOut: () => {
+    localStorage.setItem('currentUser', null);
+    dispatch(logOut());
+  },
+  toggleDialog: () => dispatch(toggleDialog())
+});
 
 const WrappedAccount = connect(
   mapStateToProps,
