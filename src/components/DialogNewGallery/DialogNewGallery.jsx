@@ -1,7 +1,8 @@
 import React, { useState, useContext } from 'react';
 import WrappedGalleriesList from '../GalleriesList/GalleriesList';
-import { logIn, logOut } from '../../store/auth/actions';
+import { logIn, logOut, addNewGallery } from '../../store/auth/actions';
 import { toggleDialog } from '../../store/Dialog/actions';
+import { appStore } from '../../store/store';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -25,27 +26,50 @@ import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import { connect } from 'react-redux';
 
-const DialogNewGallery = ({ isDialogOpen, toggleDialog }) => {
+const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
   const [title, setTitle] = useState('');
   const [titleFirstType, setTitleFirstType] = useState(false);
 
   const [description, setDescription] = useState('');
   const [descriptionFirstType, setDescriptionFirstType] = useState(false);
 
+  const [isUploadFile, setIsUploadFile] = useState(false);
+
+  const validateDialog = () => {
+    return title && description && isUploadFile ? true : false;
+  };
+
   const sendImgToServer = () => {
-    var formData = new FormData();
-    formData.append('img', document.getElementById('idInputFile').files[0]);
+    if (validateDialog()) {
+      var formData = new FormData();
+      formData.append('img', document.getElementById('idInputFile').files[0]);
 
-    const options = {
-      method: 'POST',
-      body: formData
-    };
+      const options = {
+        method: 'POST',
+        body: formData
+      };
 
-    fetch('http://localhost:3001/post', options).then(response => {
-      response.json().then(data => {
-        console.log(data);
+      fetch('http://localhost:3001/post', options).then(response => {
+        response.json().then(data => {
+          toggleDialog();
+
+          addNewGallery({
+            title,
+            description,
+            imgMain: './images/' + data.fileName
+          });
+
+          localStorage.setItem(
+            'currentUser',
+            JSON.stringify(appStore.getState().auth.currentUser)
+          );
+          localStorage.setItem(
+            'users',
+            JSON.stringify(appStore.getState().auth.users)
+          );
+        });
       });
-    });
+    }
   };
 
   return (
@@ -94,7 +118,14 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog }) => {
 
         <Button variant="contained" component="label" fullWidth>
           Загрузить обложку
-          <input id="idInputFile" type="file" style={{ display: 'none' }} />
+          <input
+            id="idInputFile"
+            type="file"
+            style={{ display: 'none' }}
+            onChange={() => {
+              setIsUploadFile(true);
+            }}
+          />
         </Button>
       </DialogContent>
       <DialogActions>
@@ -114,7 +145,8 @@ const mapStateToProps = state => ({
 });
 
 const mapDispatchToProps = {
-  toggleDialog
+  toggleDialog,
+  addNewGallery
 };
 
 const WrappedDialogNewGallery = connect(
