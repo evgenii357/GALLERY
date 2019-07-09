@@ -42,7 +42,7 @@ const authReducer = (state = initialState, action) => {
       const currentUser = {
         login: state.currentUser.login,
         password: state.currentUser.password,
-        galleries: state.currentUser.galleries
+        galleries: [...state.currentUser.galleries]
       };
 
       currentUser.galleries.push({

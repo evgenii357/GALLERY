@@ -12,16 +12,21 @@ const router = express.Router();
 
 app.use(cors());
 
-const upload = multer({
-  limits: {
-    fileSize: 4 * 1024 * 1024,
-  },
-  dest: './images'
-});
+const upload = multer( {storage: multer.diskStorage(
+   {
+    destination: function (req, file, cb) {
+      cb(null, './images')
+    },
+    filename: function (req, file, cb) {
+        cb(null, `${uuidv4()}.png`);        
+    }
+   }
+)} )
 
 router.post('/', upload.any(), async function (req, res) {
   const imagePath = path.join(__dirname, '/images');
   const fileUpload = new Resize(imagePath);
+  
   if (req.files.length === 0) {
     return res.status(401).json({ error: 'NO FILE' });
   }
@@ -39,6 +44,7 @@ router.get('/', async function(req, res) {
 const imgDir = path.join(__dirname);
 app.use(express.static(imgDir));
 
+
 app.use('/post', router);
 
 app.listen(port, function () {
@@ -50,6 +56,7 @@ class Resize {
   constructor(folder) {
     this.folder = folder;
   }
+
   async save(buffer) {
     const filename = Resize.filename();
     const filepath = this.filepath(filename);
@@ -60,12 +67,14 @@ class Resize {
         withoutEnlargement: true
       })
       .toFile(filepath);
-    
+
     return filename;
   }
+
   static filename() {
     return `${uuidv4()}.png`;
   }
+
   filepath(filename) {
     return path.resolve(`${this.folder}/${filename}`)
   }

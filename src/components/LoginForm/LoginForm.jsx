@@ -43,9 +43,6 @@ const useStyles = makeStyles(theme => ({
 const LoginForm = ({ onSubmitClick }) => {
   const classes = useStyles();
 
-  // let login = '';
-  // let password = '';
-
   const [authData, setAuthDate] = useState({
     login: '',
     password: '',

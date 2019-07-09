@@ -56,7 +56,7 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
           addNewGallery({
             title,
             description,
-            imgMain: './images/' + data.fileName
+            imgMain: data.fileName
           });
 
           localStorage.setItem(
