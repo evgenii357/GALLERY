@@ -1,5 +1,6 @@
 import React from 'react';
 import WrappedDialogNewGallery from '../DialogNewGallery/DialogNewGallery';
+import EmptyGalleriesList from '../EmptyGalleriesList/EmptyGalleriesList';
 import WrappedGalleriesList from '../GalleriesList/GalleriesList';
 import { logIn, logOut } from '../../store/auth/actions';
 import { toggleDialog } from '../../store/Dialog/actions';
@@ -106,7 +107,7 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
         </div>
 
         {currentUser.galleries.length === 0 ? (
-          'НЕТ НИ ОДНОЙ ГАЛЕРЕИ'
+          <EmptyGalleriesList />
         ) : (
           <WrappedGalleriesList />
         )}

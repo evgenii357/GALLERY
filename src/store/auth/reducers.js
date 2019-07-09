@@ -39,7 +39,12 @@ const authReducer = (state = initialState, action) => {
       };
 
     case ADD_NEW_GALLERY:
-      const currentUser = state.currentUser;
+      const currentUser = {
+        login: state.currentUser.login,
+        password: state.currentUser.password,
+        galleries: state.currentUser.galleries
+      };
+
       currentUser.galleries.push({
         title: action.newGallery.title,
         description: action.newGallery.description,
