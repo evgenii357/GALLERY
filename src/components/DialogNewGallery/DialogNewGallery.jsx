@@ -49,8 +49,9 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
         body: formData
       };
 
-      fetch('http://localhost:3001/post', options).then(response => {
-        response.json().then(data => {
+      fetch('http://localhost:3001/post', options)
+        .then(response => response.json())
+        .then(data => {
           toggleDialog();
 
           addNewGallery({
@@ -68,7 +69,6 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
             JSON.stringify(appStore.getState().auth.users)
           );
         });
-      });
     }
   };
 
