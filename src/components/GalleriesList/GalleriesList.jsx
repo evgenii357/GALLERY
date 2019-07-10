@@ -56,7 +56,10 @@ const GalleriesList = ({ galleries, deleteGallery }) => {
     <Container className={classes.cardGrid} maxWidth="md">
       <Grid container spacing={4}>
         {galleries.map(gallery => (
-          <WrappedGalleryCard gallery={gallery} />
+          <WrappedGalleryCard
+            key={gallery.title + Math.random()}
+            gallery={gallery}
+          />
         ))}
       </Grid>
     </Container>

@@ -11,11 +11,17 @@ import WrappedLoginForm from './components/LoginForm/LoginForm';
 import WrappedAccount from './components/Account/Account';
 import { connect } from 'react-redux';
 
-const App = ({ currentUser, isAuthed, login }) => {
+interface app {
+  currentUser: object,
+  isAuthed: boolean,
+  login: string
+}
+
+const App = ({ currentUser, isAuthed, login }: app) => {
   return currentUser === null ? <WrappedLoginForm /> : <WrappedAccount />;
 };
 
-const mapStateToProps = state => {
+const mapStateToProps = (state: any) => {
   return {
     currentUser: state.auth.currentUser
   };

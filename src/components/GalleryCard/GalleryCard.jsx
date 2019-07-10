@@ -67,7 +67,7 @@ const GalleryCard = ({ gallery, deleteGallery }) => {
   };
 
   return (
-    <Grid item key={gallery.title + Math.random()} xs={12} sm={6} md={4}>
+    <Grid item xs={12} sm={6} md={4}>
       <Card className={classes.card}>
         <CardMedia
           className={classes.cardMedia}
