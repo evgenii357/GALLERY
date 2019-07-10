@@ -1,4 +1,5 @@
 import React from 'react';
+import WrappedGalleryCard from '../GalleryCard/GalleryCard';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -48,36 +49,14 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const GalleriesList = ({ galleries }) => {
+const GalleriesList = ({ galleries, deleteGallery }) => {
   const classes = useStyles();
 
   return (
     <Container className={classes.cardGrid} maxWidth="md">
       <Grid container spacing={4}>
         {galleries.map(gallery => (
-          <Grid item key={gallery.title + Math.random()} xs={12} sm={6} md={4}>
-            <Card className={classes.card}>
-              <CardMedia
-                className={classes.cardMedia}
-                image={`http://localhost:3001/images/${gallery.imgMain}`}
-                title={`${gallery.title}'s preview`}
-              />
-              <CardContent className={classes.cardContent}>
-                <Typography gutterBottom variant="h5" component="h2">
-                  {gallery.title}
-                </Typography>
-                <Typography>{gallery.description}</Typography>
-              </CardContent>
-              <CardActions>
-                <Button size="small" color="primary">
-                  View
-                </Button>
-                <Button size="small" color="primary">
-                  Edit
-                </Button>
-              </CardActions>
-            </Card>
-          </Grid>
+          <WrappedGalleryCard gallery={gallery} />
         ))}
       </Grid>
     </Container>
@@ -88,11 +67,6 @@ const mapStateToProps = state => ({
   galleries: state.auth.currentUser.galleries
 });
 
-const mapDispatchToProps = {};
-
-const WrappedGalleriesList = connect(
-  mapStateToProps,
-  mapDispatchToProps
-)(GalleriesList);
+const WrappedGalleriesList = connect(mapStateToProps)(GalleriesList);
 
 export default WrappedGalleriesList;
