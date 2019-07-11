@@ -68,6 +68,14 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
             'users',
             JSON.stringify(appStore.getState().auth.users)
           );
+
+          setTitle('');
+          setDescription('');
+
+          setTitleFirstType(false);
+          setDescriptionFirstType(false);
+
+          setIsUploadFile(false);
         });
     }
   };

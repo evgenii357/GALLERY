@@ -42,7 +42,10 @@ export default function PhotosList({ images }) {
             </GridListTile>
             {images.map(image => (
               <GridListTile key={image.img}>
-                <img src={image.img} alt={image.title} />
+                <img
+                  src={`http://localhost:3001/images/${image.img}`}
+                  alt={image.title}
+                />
                 <GridListTileBar
                   title={image.title}
                   subtitle={<span>by: {image.description}</span>}

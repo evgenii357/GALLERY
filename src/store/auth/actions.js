@@ -3,6 +3,7 @@ export const LOG_OUT = 'LOG_OUT';
 export const ADD_USER = 'ADD_USER';
 export const ADD_NEW_GALLERY = 'ADD_NEW_GALLERY';
 export const DELETE_GALLERY = 'DELETE_GALLERY';
+export const ADD_NEW_IMAGE = 'ADD_NEW_IMAGE';
 
 export const logIn = currentUser => {
   return {
@@ -31,16 +32,16 @@ export const addNewGallery = newGallery => {
   };
 };
 
-export const addNewImage = newImage => {
-  return {
-    type: ADD_NEW_GALLERY,
-    newImage
-  };
-};
-
 export const deleteGallery = gallery => {
   return {
     type: DELETE_GALLERY,
     gallery
+  };
+};
+
+export const addNewImage = newImage => {
+  return {
+    type: ADD_NEW_IMAGE,
+    newImage
   };
 };

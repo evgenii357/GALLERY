@@ -13,7 +13,12 @@ import DialogContentText from '@material-ui/core/DialogContentText';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import { connect } from 'react-redux';
 
-const DialogNewImage = ({ isDialogOpen, toggleDialog, addNewImage }) => {
+const DialogNewImage = ({
+  isDialogOpen,
+  toggleDialog,
+  addNewImage,
+  location
+}) => {
   const [title, setTitle] = useState('');
   const [titleFirstType, setTitleFirstType] = useState(false);
 
@@ -42,9 +47,10 @@ const DialogNewImage = ({ isDialogOpen, toggleDialog, addNewImage }) => {
           toggleDialog();
 
           addNewImage({
+            imgMain: location.pathname.slice(9) + '.png',
             title,
             description,
-            url: data.fileName
+            img: data.fileName
           });
 
           localStorage.setItem(
@@ -55,6 +61,14 @@ const DialogNewImage = ({ isDialogOpen, toggleDialog, addNewImage }) => {
             'users',
             JSON.stringify(appStore.getState().auth.users)
           );
+
+          setTitle('');
+          setDescription('');
+
+          setTitleFirstType(false);
+          setDescriptionFirstType(false);
+
+          setIsUploadFile(false);
         });
     }
   };
