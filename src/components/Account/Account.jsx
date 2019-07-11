@@ -67,6 +67,16 @@ const useStyles = makeStyles(theme => ({
 const Account = ({ currentUser, toggleDialog, logOut }) => {
   const classes = useStyles();
 
+  const getTitleGallery = location => {
+    const searchImgMain = location.pathname.slice(9) + '.png';
+
+    const galleryIndex = currentUser.galleries.findIndex(gallery =>
+      gallery.imgMain === searchImgMain ? true : false
+    );
+
+    return currentUser.galleries[galleryIndex].title;
+  };
+
   return (
     <React.Fragment>
       <CssBaseline />
@@ -90,7 +100,19 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
               color="textPrimary"
               gutterBottom
             >
-              Фотогалерея пользователя {currentUser.login}
+              <Route
+                path="/gallery"
+                render={({ location }) =>
+                  `Галерея ${getTitleGallery(location)} пользователя ${
+                    currentUser.login
+                  }`
+                }
+              />
+              <Route
+                exact
+                path="/"
+                render={() => `Фотогалерея пользователя ${currentUser.login}`}
+              />
             </Typography>
             <div className={classes.heroButtons}>
               <Grid container spacing={3} justify="center">
@@ -98,9 +120,8 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
                   <Route
                     exact
                     path="/"
-                    component={props => (
+                    render={() => (
                       <Button
-                        {...props}
                         variant="contained"
                         color="primary"
                         onClick={toggleDialog}
@@ -112,9 +133,8 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
 
                   <Route
                     path="/gallery"
-                    component={props => (
+                    render={() => (
                       <Button
-                        {...props}
                         variant="contained"
                         color="primary"
                         onClick={toggleDialog}
@@ -124,6 +144,20 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
                     )}
                   />
                 </Grid>
+
+                <Grid item>
+                  <Route
+                    path="/gallery"
+                    render={() => (
+                      <Link to="/" style={{ textDecoration: 'none' }}>
+                        <Button variant="contained" color="primary">
+                          К списку галерей
+                        </Button>
+                      </Link>
+                    )}
+                  />
+                </Grid>
+
                 <Grid item>
                   <Button variant="outlined" color="primary" onClick={logOut}>
                     Выйти из аккаунта

@@ -4,6 +4,7 @@ export const ADD_USER = 'ADD_USER';
 export const ADD_NEW_GALLERY = 'ADD_NEW_GALLERY';
 export const DELETE_GALLERY = 'DELETE_GALLERY';
 export const ADD_NEW_IMAGE = 'ADD_NEW_IMAGE';
+export const DELETE_IMAGE = 'DELETE_IMAGE';
 
 export const logIn = currentUser => {
   return {
@@ -43,5 +44,12 @@ export const addNewImage = newImage => {
   return {
     type: ADD_NEW_IMAGE,
     newImage
+  };
+};
+
+export const deleteImage = image => {
+  return {
+    type: DELETE_IMAGE,
+    image
   };
 };

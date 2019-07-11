@@ -4,7 +4,8 @@ import {
   ADD_USER,
   ADD_NEW_GALLERY,
   DELETE_GALLERY,
-  ADD_NEW_IMAGE
+  ADD_NEW_IMAGE,
+  DELETE_IMAGE
 } from './actions';
 
 const initialState = (() => {
@@ -21,6 +22,8 @@ const initialState = (() => {
 const authReducer = (state = initialState, action) => {
   let currentUser = {};
   let users = [];
+
+  let galleryIndex;
 
   switch (action.type) {
     case LOG_IN:
@@ -105,14 +108,45 @@ const authReducer = (state = initialState, action) => {
         galleries: [...state.currentUser.galleries]
       };
 
-      const galleryIndex = currentUser.galleries.findIndex(gallery =>
+      galleryIndex = currentUser.galleries.findIndex(gallery =>
         gallery.imgMain === action.newImage.imgMain ? true : false
       );
+
       currentUser.galleries[galleryIndex].imgs.push({
         title: action.newImage.title,
         description: action.newImage.description,
         img: action.newImage.img
       });
+
+      users = state.users;
+      users = users.map(user => {
+        if (currentUser.login === user.login) {
+          return currentUser;
+        } else {
+          return user;
+        }
+      });
+
+      return {
+        ...state,
+        currentUser,
+        users
+      };
+
+    case DELETE_IMAGE:
+      currentUser = {
+        login: state.currentUser.login,
+        password: state.currentUser.password,
+        galleries: [...state.currentUser.galleries]
+      };
+
+      galleryIndex = currentUser.galleries.findIndex(gallery =>
+        gallery.imgMain === action.image.imgMain ? true : false
+      );
+
+      currentUser.galleries[galleryIndex].imgs = currentUser.galleries[
+        galleryIndex
+      ].imgs.filter(image => (image.img === action.image.img ? false : true));
 
       users = state.users;
       users = users.map(user => {

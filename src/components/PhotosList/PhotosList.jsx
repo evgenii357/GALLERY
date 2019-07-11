@@ -1,4 +1,6 @@
 import React from 'react';
+import WrappedPhotoCard from '../PhotoCard/PhotoCard';
+
 import { makeStyles } from '@material-ui/core/styles';
 import GridList from '@material-ui/core/GridList';
 import GridListTile from '@material-ui/core/GridListTile';
@@ -8,9 +10,8 @@ import IconButton from '@material-ui/core/IconButton';
 import InfoIcon from '@material-ui/icons/Info';
 import Typography from '@material-ui/core/Typography';
 import Container from '@material-ui/core/Container';
+import DeleteIcon from '@material-ui/icons/Delete';
 import Button from '@material-ui/core/Button';
-
-const tileData = [1, 2, 3];
 
 const useStyles = makeStyles(theme => ({
   root: {
@@ -41,16 +42,10 @@ export default function PhotosList({ images }) {
               <ListSubheader component="div">December</ListSubheader>
             </GridListTile>
             {images.map(image => (
-              <GridListTile key={image.img}>
-                <img
-                  src={`http://localhost:3001/images/${image.img}`}
-                  alt={image.title}
-                />
-                <GridListTileBar
-                  title={image.title}
-                  subtitle={<span>by: {image.description}</span>}
-                />
-              </GridListTile>
+              <WrappedPhotoCard
+                key={image.title + Math.random()}
+                image={image}
+              />
             ))}
           </GridList>
         </div>
