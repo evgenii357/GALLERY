@@ -7,21 +7,23 @@ import React from 'react';
 // import DialogContentText from '@material-ui/core/DialogContentText';
 // import DialogTitle from '@material-ui/core/DialogTitle';
 
+import { Route, Link, BrowserRouter } from 'react-router-dom'
+
+
 import WrappedLoginForm from './components/LoginForm/LoginForm';
 import WrappedAccount from './components/Account/Account';
 import { connect } from 'react-redux';
 
-interface app {
-  currentUser: object,
-  isAuthed: boolean,
-  login: string
-}
 
-const App = ({ currentUser, isAuthed, login }: app) => {
-  return currentUser === null ? <WrappedLoginForm /> : <WrappedAccount />;
+const App = ({ currentUser }) => {
+  return (
+    <BrowserRouter>
+      {currentUser === null ? <WrappedLoginForm /> : <WrappedAccount />}
+    </BrowserRouter>
+  )
 };
 
-const mapStateToProps = (state: any) => {
+const mapStateToProps = (state) => {
   return {
     currentUser: state.auth.currentUser
   };

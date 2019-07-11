@@ -1,6 +1,9 @@
 import React from 'react';
 import { deleteGallery } from '../../store/auth/actions';
 import { appStore } from '../../store/store';
+import PhotosList from '../PhotosList/PhotosList';
+
+import { Route, Link, BrowserRouter } from 'react-router-dom';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -15,7 +18,7 @@ import Toolbar from '@material-ui/core/Toolbar';
 import Typography from '@material-ui/core/Typography';
 import { makeStyles } from '@material-ui/core/styles';
 import Container from '@material-ui/core/Container';
-import Link from '@material-ui/core/Link';
+// import Link from '@material-ui/core/Link';
 import { connect } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
@@ -81,9 +84,14 @@ const GalleryCard = ({ gallery, deleteGallery }) => {
           <Typography>{gallery.description}</Typography>
         </CardContent>
         <CardActions>
-          <Button size="small" color="primary">
-            Открыть
-          </Button>
+          <Link
+            style={{ textDecoration: 'none' }}
+            to={`gallery-${gallery.title}${gallery.imgMain.slice(0, 5)}`}
+          >
+            <Button size="small" color="primary">
+              Открыть
+            </Button>
+          </Link>
           <Button size="small" color="primary" onClick={handleDelete}>
             Удалить
           </Button>

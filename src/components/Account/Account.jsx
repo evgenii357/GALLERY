@@ -5,6 +5,8 @@ import WrappedGalleriesList from '../GalleriesList/GalleriesList';
 import { logIn, logOut } from '../../store/auth/actions';
 import { toggleDialog } from '../../store/Dialog/actions';
 
+import { Route, Link, BrowserRouter } from 'react-router-dom';
+
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
 import CameraIcon from '@material-ui/icons/PhotoCamera';
@@ -26,6 +28,7 @@ import Container from '@material-ui/core/Container';
 // import DialogContentText from '@material-ui/core/DialogContentText';
 // import DialogTitle from '@material-ui/core/DialogTitle';
 import { connect } from 'react-redux';
+import PhotosList from '../PhotosList/PhotosList';
 
 const useStyles = makeStyles(theme => ({
   icon: {
@@ -109,7 +112,18 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
         {currentUser.galleries.length === 0 ? (
           <EmptyGalleriesList />
         ) : (
-          <WrappedGalleriesList />
+          <div>
+            <Route exact path="/" component={WrappedGalleriesList} />
+            {currentUser.galleries.map((gallery, i) => (
+              <Route
+                key={i}
+                path={`/gallery-${gallery.title}${gallery.imgMain.slice(0, 5)}`}
+                render={props => (
+                  <PhotosList {...props} images={gallery.imgs} />
+                )}
+              />
+            ))}
+          </div>
         )}
       </main>
 
