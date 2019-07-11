@@ -86,7 +86,7 @@ const GalleryCard = ({ gallery, deleteGallery }) => {
         <CardActions>
           <Link
             style={{ textDecoration: 'none' }}
-            to={`gallery-${gallery.title}${gallery.imgMain.slice(0, 5)}`}
+            to={`/gallery/${gallery.imgMain.slice(0, -4)}`}
           >
             <Button size="small" color="primary">
               Открыть

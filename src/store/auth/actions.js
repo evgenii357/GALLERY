@@ -31,6 +31,13 @@ export const addNewGallery = newGallery => {
   };
 };
 
+export const addNewImage = newImage => {
+  return {
+    type: ADD_NEW_GALLERY,
+    newImage
+  };
+};
+
 export const deleteGallery = gallery => {
   return {
     type: DELETE_GALLERY,

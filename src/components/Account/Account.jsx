@@ -1,11 +1,13 @@
 import React from 'react';
 import WrappedDialogNewGallery from '../DialogNewGallery/DialogNewGallery';
+import WrappedDialogNewImage from '../DialogNewImage/DialogNewImage';
+
 import EmptyGalleriesList from '../EmptyGalleriesList/EmptyGalleriesList';
 import WrappedGalleriesList from '../GalleriesList/GalleriesList';
 import { logIn, logOut } from '../../store/auth/actions';
 import { toggleDialog } from '../../store/Dialog/actions';
 
-import { Route, Link, BrowserRouter } from 'react-router-dom';
+import { Route, Link, Switch, Redirect } from 'react-router-dom';
 
 import AppBar from '@material-ui/core/AppBar';
 import Button from '@material-ui/core/Button';
@@ -68,14 +70,16 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
   return (
     <React.Fragment>
       <CssBaseline />
-      <AppBar position="relative">
-        <Toolbar>
-          <CameraIcon className={classes.icon} />
-          <Typography variant="h6" color="inherit" noWrap>
-            Фотогалерея
-          </Typography>
-        </Toolbar>
-      </AppBar>
+      <Link to="/" style={{ textDecoration: 'none' }}>
+        <AppBar position="relative">
+          <Toolbar>
+            <CameraIcon className={classes.icon} />
+            <Typography variant="h6" color="inherit" noWrap>
+              Фотогалерея
+            </Typography>
+          </Toolbar>
+        </AppBar>
+      </Link>
       <main>
         <div className={classes.heroContent}>
           <Container maxWidth="sm">
@@ -91,13 +95,34 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
             <div className={classes.heroButtons}>
               <Grid container spacing={3} justify="center">
                 <Grid item>
-                  <Button
-                    variant="contained"
-                    color="primary"
-                    onClick={toggleDialog}
-                  >
-                    Создать новую галерею
-                  </Button>
+                  <Route
+                    exact
+                    path="/"
+                    component={props => (
+                      <Button
+                        {...props}
+                        variant="contained"
+                        color="primary"
+                        onClick={toggleDialog}
+                      >
+                        Создать новую галерею
+                      </Button>
+                    )}
+                  />
+
+                  <Route
+                    path="/gallery"
+                    component={props => (
+                      <Button
+                        {...props}
+                        variant="contained"
+                        color="primary"
+                        onClick={toggleDialog}
+                      >
+                        Добавить картинку
+                      </Button>
+                    )}
+                  />
                 </Grid>
                 <Grid item>
                   <Button variant="outlined" color="primary" onClick={logOut}>
@@ -114,20 +139,28 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
         ) : (
           <div>
             <Route exact path="/" component={WrappedGalleriesList} />
-            {currentUser.galleries.map((gallery, i) => (
-              <Route
-                key={i}
-                path={`/gallery-${gallery.title}${gallery.imgMain.slice(0, 5)}`}
-                render={props => (
-                  <PhotosList {...props} images={gallery.imgs} />
-                )}
-              />
-            ))}
+            <Switch>
+              {currentUser.galleries.map((gallery, i) => (
+                <Route
+                  exact
+                  key={i}
+                  path={`/gallery/${gallery.imgMain.slice(0, -4)}`}
+                  render={props => (
+                    <PhotosList {...props} images={gallery.imgs} />
+                  )}
+                />
+              ))}
+              <Route component={() => <Redirect to="/" />} />
+            </Switch>
           </div>
         )}
       </main>
 
-      <WrappedDialogNewGallery />
+      <Switch>
+        <Route path="/gallery" component={WrappedDialogNewImage} />
+        <Route exact path="/" component={WrappedDialogNewGallery} />
+        <Route component={() => <Redirect to="/" />} />
+      </Switch>
     </React.Fragment>
   );
 };
