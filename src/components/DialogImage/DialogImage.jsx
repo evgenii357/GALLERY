@@ -27,7 +27,13 @@ import { connect } from 'react-redux';
 
 const useStyles = makeStyles(theme => ({
   img: {
-    minWidth: 1000
+    display: 'block',
+    position: 'fixed',
+    width: 500,
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    top: '50%',
+    height: 'auto'
   }
 }));
 
