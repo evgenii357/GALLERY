@@ -38,9 +38,6 @@ export default function PhotosList({ images }) {
       {images.length > 0 ? (
         <div className={classes.root}>
           <GridList cellHeight={180} className={classes.gridList}>
-            <GridListTile key="Subheader" cols={2} style={{ height: 'auto' }}>
-              <ListSubheader component="div">December</ListSubheader>
-            </GridListTile>
             {images.map(image => (
               <WrappedPhotoCard
                 key={image.title + Math.random()}

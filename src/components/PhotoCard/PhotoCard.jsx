@@ -1,5 +1,10 @@
 import React from 'react';
 import { deleteImage } from '../../store/auth/actions';
+import {
+  toggleDialog,
+  setDialogImg,
+  setSimpleImg
+} from '../../store/Dialog/actions';
 import { appStore } from '../../store/store';
 
 import { Route, Link, BrowserRouter } from 'react-router-dom';
@@ -44,48 +49,68 @@ const useStyles = makeStyles(theme => ({
   }
 }));
 
-const PhotoCard = withRouter(({ imgMain, image, deleteImage, location }) => {
-  const classes = useStyles();
+const PhotoCard = withRouter(
+  ({
+    imgMain,
+    image,
+    deleteImage,
+    toggleDialog,
+    setDialogImg,
+    setSimpleImg,
+    location
+  }) => {
+    const classes = useStyles();
 
-  const handleDelete = () => {
-    deleteImage({
-      ...image,
-      imgMain: location.pathname.slice(9) + '.png'
-    });
+    const handleDelete = () => {
+      deleteImage({
+        ...image,
+        imgMain: location.pathname.slice(9) + '.png'
+      });
 
-    localStorage.setItem(
-      'currentUser',
-      JSON.stringify(appStore.getState().auth.currentUser)
+      localStorage.setItem(
+        'currentUser',
+        JSON.stringify(appStore.getState().auth.currentUser)
+      );
+      localStorage.setItem(
+        'users',
+        JSON.stringify(appStore.getState().auth.users)
+      );
+    };
+
+    const handleOpenImage = () => {
+      toggleDialog();
+      setSimpleImg(true);
+      setDialogImg(`http://localhost:3001/images/${image.img}`);
+    };
+
+    return (
+      <GridListTile key={image.img}>
+        <img
+          onClick={handleOpenImage}
+          src={`http://localhost:3001/images/${image.img}`}
+          alt={image.title}
+        />
+        <GridListTileBar
+          title={image.title}
+          subtitle={<span>Описание: {image.description}</span>}
+          titlePosition="bottom"
+          actionIcon={
+            <IconButton className={classes.icon}>
+              <DeleteIcon onClick={handleDelete} />
+            </IconButton>
+          }
+          actionPosition="right"
+        />
+      </GridListTile>
     );
-    localStorage.setItem(
-      'users',
-      JSON.stringify(appStore.getState().auth.users)
-    );
-  };
-
-  return (
-    <GridListTile key={image.img}>
-      <img
-        src={`http://localhost:3001/images/${image.img}`}
-        alt={image.title}
-      />
-      <GridListTileBar
-        title={image.title}
-        subtitle={<span>Описание: {image.description}</span>}
-        titlePosition="bottom"
-        actionIcon={
-          <IconButton className={classes.icon}>
-            <DeleteIcon onClick={handleDelete} />
-          </IconButton>
-        }
-        actionPosition="right"
-      />
-    </GridListTile>
-  );
-});
+  }
+);
 
 const mapDispatchToProps = {
-  deleteImage
+  deleteImage,
+  toggleDialog,
+  setDialogImg,
+  setSimpleImg
 };
 
 const WrappedPhotoCard = connect(

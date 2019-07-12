@@ -87,6 +87,7 @@ const DialogNewGallery = ({ isDialogOpen, toggleDialog, addNewGallery }) => {
       aria-labelledby="form-dialog-title"
     >
       <DialogTitle id="form-dialog-title">Новая галерея</DialogTitle>
+
       <DialogContent>
         <DialogContentText>
           Чтобы создать новую галерею, нужно заполнить все поля ниже.

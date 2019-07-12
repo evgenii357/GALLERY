@@ -1,6 +1,7 @@
 import React from 'react';
 import WrappedDialogNewGallery from '../DialogNewGallery/DialogNewGallery';
 import WrappedDialogNewImage from '../DialogNewImage/DialogNewImage';
+import WrappedDialogImage from '../DialogImage/DialogImage';
 
 import EmptyGalleriesList from '../EmptyGalleriesList/EmptyGalleriesList';
 import WrappedGalleriesList from '../GalleriesList/GalleriesList';
@@ -191,7 +192,7 @@ const Account = ({ currentUser, toggleDialog, logOut }) => {
       </main>
 
       <Switch>
-        <Route path="/gallery" component={WrappedDialogNewImage} />
+        <Route path="/gallery" component={WrappedDialogImage} />
         <Route exact path="/" component={WrappedDialogNewGallery} />
         <Route component={() => <Redirect to="/" />} />
       </Switch>
